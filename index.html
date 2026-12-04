@@ -125,7 +125,7 @@
 </ul>
 </section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</script>
 <script>
 (function(){
   var host=document.getElementById('ship');
@@ -154,9 +154,9 @@
   function flagTexture(){
     var W=1235,H=650,c=document.createElement('canvas');c.width=W;c.height=H;
     var g=c.getContext('2d'),sh=H/13,i;
-    for(i=0;i<13;i++){g.fillStyle=(i%2===0)?'#b22234':'#ffffff';g.fillRect(0,i*sh,W,sh+1);}
+    for(i=0;i<13;i++){g.fillStyle=(i%2===0)?'#9c1224':'#ffffff';g.fillRect(0,i*sh,W,sh+1);}
     var cw=0.76*H,ch=7*sh;
-    g.fillStyle='#5a5aa6';g.fillRect(0,0,cw,ch);
+    g.fillStyle='#10103f';g.fillRect(0,0,cw,ch);
     function star(cx,cy,R){
       g.beginPath();
       for(var k=0;k<10;k++){
@@ -168,7 +168,7 @@
     g.fillStyle='#ffffff';
     for(var row=0;row<9;row++){
       var n=(row%2===0)?6:5,off=(row%2===0)?1:2;
-      for(var s=0;s<n;s++){star((off+s*2)*cw/12,(row+1)*ch/10,30);}
+      for(var s=0;s<n;s++){star((off+s*2)*cw/12,(row+1)*ch/10,40);}
     }
     var tex=new THREE.CanvasTexture(c);
     tex.encoding=THREE.sRGBEncoding;
@@ -186,13 +186,6 @@
   var fpos=fgeo.attributes.position,base=[];
   for(var v=0;v<fpos.count;v++)base.push([fpos.getX(v),fpos.getY(v)]);
 
-  var poleMat=new THREE.MeshStandardMaterial({color:0xe6e6ea,metalness:.3,roughness:.45});
-  var pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,FH+1.55,20),poleMat);
-  pole.position.set(-FW/2-.07,-.425,0);ship.add(pole);
-  var fin=new THREE.Mesh(new THREE.SphereGeometry(.15,24,16),poleMat);
-  fin.position.set(-FW/2-.07,FH/2+.45,0);ship.add(fin);
-  ship.position.y=.4;
-
   function wave(t){
     for(var v=0;v<base.length;v++){
       var x=base[v][0],y=base[v][1],u=(x+FW/2)/FW;
@@ -208,7 +201,7 @@
   function resize(){
     S=host.clientWidth||400;
     var dpr=Math.min(window.devicePixelRatio||1,2);
-    chh=Math.max(6,Math.round(S/58));cw=chh*.6;
+    chh=Math.max(5,Math.round(S/70));cw=chh*.6;
     cols=Math.ceil(S/cw);rows=Math.ceil(S/chh);
     asc.width=Math.round(S*dpr);asc.height=Math.round(S*dpr);
     actx.setTransform(dpr,0,0,dpr,0,0);
@@ -245,7 +238,7 @@
     pivot.rotation.y=yaw;pivot.rotation.x=pitch;pivot.rotation.z=Math.sin(t*.6)*.02;
     pivot.position.y=Math.sin(t*.9)*.06;
     wave(reduce?0:t);
-    camera.position.set(0,1,14.5);camera.lookAt(0,0,0);
+    camera.position.set(0,1,13);camera.lookAt(0,0,0);
 
     renderer.render(scene,camera);
     sctx.drawImage(renderer.domElement,0,0,cols,rows);
