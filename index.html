@@ -125,8 +125,7 @@
 </ul>
 </section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
   var host=document.getElementById('ship');
@@ -155,9 +154,9 @@
   function flagTexture(){
     var W=1235,H=650,c=document.createElement('canvas');c.width=W;c.height=H;
     var g=c.getContext('2d'),sh=H/13,i;
-    for(i=0;i<13;i++){g.fillStyle=(i%2===0)?'#9c1224':'#ffffff';g.fillRect(0,i*sh,W,sh+1);}
+    for(i=0;i<13;i++){g.fillStyle=(i%2===0)?'#9a9a9a':'#1c1c1c';g.fillRect(0,i*sh,W,sh+1);}
     var cw=0.76*H,ch=7*sh;
-    g.fillStyle='#10103f';g.fillRect(0,0,cw,ch);
+    g.fillStyle='#ffffff';g.fillRect(0,0,cw,ch);
     function star(cx,cy,R){
       g.beginPath();
       for(var k=0;k<10;k++){
@@ -166,7 +165,7 @@
       }
       g.closePath();g.fill();
     }
-    g.fillStyle='#ffffff';
+    g.fillStyle='#1c1c1c';
     for(var row=0;row<9;row++){
       var n=(row%2===0)?6:5,off=(row%2===0)?1:2;
       for(var s=0;s<n;s++){star((off+s*2)*cw/12,(row+1)*ch/10,40);}
