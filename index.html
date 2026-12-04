@@ -45,6 +45,8 @@
 
 <!-- ============ HOME ============ -->
 <section id="home" class="page on">
+  <div id="ship" aria-label="An American flag drawn in text characters. Drag to rotate it."></div>
+  <p class="cap">(drag to turn it around)</p>
   <noscript><p>[ rocket - needs JavaScript ]</p></noscript>
 
   <p>I grew up in New York and am currently a senior at Colby College.</p>
@@ -53,23 +55,24 @@
 
   <p>I am an avid runner, amateur cyclist, and aspiring backcountry skier. I <a href="#reading">read</a> a lot and listen to <a href="#music">music</a>.</p>
 
-  <p>You can see my <a href="#work">work</a>, read my <a href="https://marblenotebook.substack.com/">personal writing</a>, follow me on <a href="https://x.com">X</a>, and see my <a href="https://www.linkedin.com/in/Owen-Druehl/">LinkedIn</a>.</p>
+  <p>You can see my <a href="#work">work</a>, read my <a href="https://marblenotebook.substack.com/">personal writing</a>, follow me on <a href="https://x.com">X</a>, and see my <a href="https://www.linkedin.com/in/owen-druehl/">LinkedIn</a>.</p>
 </section>
 
 <!-- ============ WORK ============ -->
 <section id="work" class="page">
   <h2>Work</h2>
-  <p>I am currently modeling the inflationary impact of AI and weighing productivity gains agaisnt datacenter investment with a New Keynesian approach. Along the way, I am estimating the extent to which llms are a complement/substitute to labor.</p>
+  <p>I am currently modeling the inflationary impact of AI and weighing productivity gains against datacenter investment with a New Keynesian approach. Along the way, I am estimating the extent to which LLMs are a complement/substitute to labor.</p>
   <ul>
-    <li>I am a Teaching Assistant for Professor Samara Gunter's Microeconomic Theory.</li>
-    <li>I am a member of the Editorial Board for Overture, Colby's foreign affairs magazine.</li>
+    <li>I am a Teaching Assistant for Professor Samara Gunter’s Microeconomic Theory.</li>
+    <li>I am a member of the Editorial Board for Overture, Colby’s foreign affairs magazine.</li>
     <li>I have worked on projects for various businesses in social, consumer, and retail spaces.</li>
     <li>In November 2026, my thoughts on the decline of male reading were featured in the <a href="https://www.wsj.com/opinion/how-to-end-the-male-reading-crisis-05036b2d?mod=futureview_article_pos1">Wall Street Journal</a> Future View student column.</li>
-    <li>In summer 2026, I was was an EMT.</li>
+    <li>In summer 2026, I cared for patients as an EMT.</li>
     <li>In April 2026, I wrote an <a href="https://owendruehl.github.io/OwenDruehlOverture2026.pdf">article</a> applying lessons from the Cold War to the Iran intervention for Overture.</li>
     <li>In summer 2025, I evaluated development projects, led AI implementation, and analyzed federal legislation for Rise Community Capital.</li>
     <li>In summer 2024, I was a head counselor and taught kids how to sail at Camp Becket.</li>
-    <li>In high school, I won third place in a national economics compeititon hosted by the NY Fed and EU Delegation to the United States.</li>
+    <li>In high school, I won third place in a national economics competition hosted by the NY Fed and EU Delegation to the United States.</li>
+  </ul>
 </section>
 
 <!-- ============ READING ============ -->
@@ -121,6 +124,19 @@
 </ul>
 </section>
 
+<script>
+(function(){
+  function route(){
+    var h=(location.hash||'').replace('#','');
+    if(['work','reading','music'].indexOf(h)<0)h='home';
+    document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id===h)});
+    document.title=(h==='home'?'':h.charAt(0).toUpperCase()+h.slice(1)+' - ')+'Owen Druehl';
+    if(h==='home'&&window.__shipResize)window.__shipResize();
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);route();
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
@@ -255,3 +271,5 @@
   requestAnimationFrame(frame);
 })();
 </script>
+</body>
+</html>
